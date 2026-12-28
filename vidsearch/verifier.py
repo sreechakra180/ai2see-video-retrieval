@@ -12,6 +12,13 @@ SEQ = ("These are {n} consecutive video frames, {gap:.1f} seconds apart, in time
        "objects, colours, clothing, positions and actions. Answer only Yes or No.")
 
 
+def load_clip(paths):
+    """Middle frame at stored size, neighbours at half size: they only have to show motion."""
+    images = [Image.open(p).convert("RGB") for p in paths]
+    mid = len(images) // 2
+    return [im if k == mid else im.resize((im.width // 2, im.height // 2)) for k, im in enumerate(images)]
+
+
 class Verifier:
     def __init__(self, model_id=VERIFIER, device="cuda", max_pixels=1280 * 736, batch=4):
         self.model_id, self.device, self.batch = model_id, device, batch
@@ -25,16 +32,18 @@ class Verifier:
 
     @torch.inference_mode()
     def score(self, text, clips, gap=0.5):
-        """clips: list of image-path lists. Returns log-odds of Yes per clip."""
+        """clips: list of equally long image-path lists. Returns log-odds of Yes per clip."""
         out = []
-        for i in range(0, len(clips), self.batch):
-            chunk = clips[i:i + self.batch]
+        # Cap images, not clips, per batch: 4 clips x 3 full frames ran out of memory on a 16 GB T4.
+        step = max(1, self.batch // len(clips[0])) if clips else 1
+        for i in range(0, len(clips), step):
+            chunk = clips[i:i + step]
             prompts, images = [], []
             for paths in chunk:
                 q = (ONE if len(paths) == 1 else SEQ).format(q=text, n=len(paths), gap=gap)
                 msg = [{"role": "user", "content": [{"type": "image"}] * len(paths) + [{"type": "text", "text": q}]}]
                 prompts.append(self.proc.apply_chat_template(msg, tokenize=False, add_generation_prompt=True))
-                images.append([Image.open(p).convert("RGB") for p in paths])
+                images.append(load_clip(paths))
             enc = self.proc(text=prompts, images=images, padding=True, return_tensors="pt").to(self.device)
             logits = self.model(**enc, logits_to_keep=1).logits[:, -1].float()
             out += (logits[:, self.yes].logsumexp(-1) - logits[:, self.no].logsumexp(-1)).tolist()

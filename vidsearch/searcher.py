@@ -14,7 +14,7 @@ from .query import Query, parse
 
 class Searcher:
     def __init__(self, index, device="auto", global_weight=0.5, encoder=None, temporal=True,
-                 verifier=None, candidates=24, context=1):
+                 verifier=None, candidates=12, context=1):
         self.meta, self.emb = store.load(index)
         self.dir = Path(index) / "frames"
         self.verifier, self.candidates, self.context = verifier, candidates, context

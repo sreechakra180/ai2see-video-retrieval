@@ -23,7 +23,7 @@ def main():
     s.add_argument("--sheet", default=None, help="also write a contact sheet JPEG here")
     s.add_argument("--verify", choices=["auto", "on", "off"], default="auto",
                    help="second-pass check by a vision-language model (auto: only with a GPU)")
-    s.add_argument("--candidates", type=int, default=24, help="frames checked per query")
+    s.add_argument("--candidates", type=int, default=12, help="frames checked per query")
     a = ap.parse_args()
 
     if a.cmd == "index":
