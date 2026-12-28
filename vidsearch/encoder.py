@@ -1,7 +1,10 @@
 """Image/text dual encoder wrapper (SigLIP2, SigLIP or CLIP from Hugging Face)."""
+from pathlib import Path
+
 import numpy as np
 import torch
 import torch.nn.functional as F
+from huggingface_hub import try_to_load_from_cache
 from transformers import AutoImageProcessor, AutoModel, AutoTokenizer
 
 GPU_MODEL = "google/siglip2-so400m-patch14-384"
@@ -21,13 +24,19 @@ def _pooled(out):
     return out if torch.is_tensor(out) else out.pooler_output
 
 
+def _revision(model_id):
+    """Commit hash of the cached weights, e.g. .../snapshots/<sha>/config.json."""
+    path = try_to_load_from_cache(model_id, "config.json")
+    return Path(path).parent.name if isinstance(path, str) else None
+
+
 class Encoder:
     def __init__(self, model_id, device="auto"):
         self.device = pick_device(device)
         self.model_id = model_id
         self.dtype = torch.float16 if self.device.startswith("cuda") else torch.float32
         self.model = AutoModel.from_pretrained(model_id, dtype=self.dtype).to(self.device).eval()
-        self.revision = getattr(self.model.config, "_commit_hash", None)
+        self.revision = _revision(model_id)
         proc = AutoImageProcessor.from_pretrained(model_id)
         self.tok = AutoTokenizer.from_pretrained(model_id)
         size = proc.size
