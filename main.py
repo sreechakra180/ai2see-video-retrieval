@@ -21,6 +21,9 @@ def main():
     s.add_argument("--out", required=True)
     s.add_argument("--device", default="auto")
     s.add_argument("--sheet", default=None, help="also write a contact sheet JPEG here")
+    s.add_argument("--verify", choices=["auto", "on", "off"], default="auto",
+                   help="second-pass check by a vision-language model (auto: only with a GPU)")
+    s.add_argument("--candidates", type=int, default=24, help="frames checked per query")
     a = ap.parse_args()
 
     if a.cmd == "index":
@@ -29,10 +32,15 @@ def main():
         print(json.dumps({k: meta[k] for k in ("model", "revision", "device", "stats")}, indent=1))
         return
 
+    from vidsearch.encoder import pick_device
     from vidsearch.searcher import Searcher
     queries = json.loads(Path(a.queries).read_text(encoding="utf-8"))
     t = time.perf_counter()
-    se = Searcher(a.index, a.device)
+    verifier = None
+    if a.verify == "on" or (a.verify == "auto" and pick_device(a.device).startswith("cuda")):
+        from vidsearch.verifier import Verifier
+        verifier = Verifier(device=pick_device(a.device))
+    se = Searcher(a.index, a.device, verifier=verifier, candidates=a.candidates)
     load_s = time.perf_counter() - t
     if queries:
         se.search(queries[:1])  # warm-up, so the timing below excludes lazy init

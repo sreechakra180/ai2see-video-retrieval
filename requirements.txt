@@ -1,8 +1,9 @@
 torch>=2.4
 torchvision>=0.19
-transformers>=4.50
+transformers>=4.57
 sentencepiece
 protobuf
 opencv-python>=4.8
 numpy>=1.24
 pillow>=10
+pytest

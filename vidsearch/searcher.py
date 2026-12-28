@@ -1,4 +1,10 @@
-"""Query a saved index. Never touches the videos."""
+"""Query a saved index. Never touches the videos.
+
+Pass 1 ranks every frame by embedding similarity. Pass 2 (optional) lets a
+vision-language model check the best candidates, seen with neighbouring frames.
+"""
+from pathlib import Path
+
 import numpy as np
 
 from . import store
@@ -7,8 +13,11 @@ from .query import Query, parse
 
 
 class Searcher:
-    def __init__(self, index, device="auto", global_weight=0.5, encoder=None, temporal=True):
+    def __init__(self, index, device="auto", global_weight=0.5, encoder=None, temporal=True,
+                 verifier=None, candidates=24, context=1):
         self.meta, self.emb = store.load(index)
+        self.dir = Path(index) / "frames"
+        self.verifier, self.candidates, self.context = verifier, candidates, context
         self.gw, self.temporal = global_weight, temporal
         self.enc = encoder or Encoder(self.meta["model"], device)
         self.vid = np.array([f["video_id"] for f in self.meta["frames"]])
@@ -64,13 +73,45 @@ class Searcher:
             k += 1 + len(p.anchors)
         return out
 
+    def shortlist(self, order, k, gap=1.0):
+        """Best k eligible frames, at least `gap` seconds apart within a video."""
+        picked = []
+        for i in np.argsort(-order):
+            if len(picked) == k or not np.isfinite(order[i]):
+                break
+            if all(self.vid[i] != self.vid[j] or abs(self.t[i] - self.t[j]) >= gap - 1e-3 for j in picked):
+                picked.append(int(i))
+        return picked
+
+    def clip(self, i):
+        """Frame i with `context` neighbours each side, never crossing videos."""
+        idx = [min(max(j, 0), len(self.t) - 1) for j in range(i - self.context, i + self.context + 1)]
+        return [j if self.vid[j] == self.vid[i] else i for j in idx]
+
+    def verify(self, caption, order):
+        """{frame: log-odds} for the shortlist plus neighbours of its best three."""
+        def run(frames):
+            return dict(zip(frames, self.verifier.score(
+                caption, [[self.dir / self.meta["frames"][j]["file"] for j in self.clip(i)] for i in frames],
+                gap=1 / self.meta["fps"])))
+
+        seen = run(self.shortlist(order, self.candidates))
+        near = {j for i in sorted(seen, key=seen.get)[-3:] for j in (i - 1, i + 1)
+                if 0 <= j < len(self.t) and self.vid[j] == self.vid[i] and np.isfinite(order[j]) and j not in seen}
+        seen.update(run(sorted(near)))
+        return seen
+
     def search(self, queries):
         if not queries:
             return []
         out = []
         for q, (raw, order) in zip(queries, self.rank([str(q.get("text", "")) for q in queries])):
-            i = int(order.argmax())
+            i, score = int(order.argmax()), None
+            if self.verifier:
+                odds = self.verify(parse(str(q.get("text", ""))).caption, order)
+                i = max(odds, key=lambda j: (odds[j], order[j]))
+                score = 1 / (1 + np.exp(-odds[i]))
             f = self.meta["frames"][i]
-            out.append({"id": q["id"], "status": "FOUND", "video_id": f["video_id"],
-                        "time_s": f["time_s"], "score": round(float(raw[i]), 4)})
+            out.append({"id": q["id"], "status": "FOUND", "video_id": f["video_id"], "time_s": f["time_s"],
+                        "score": round(float(raw[i] if score is None else score), 4)})
         return out
