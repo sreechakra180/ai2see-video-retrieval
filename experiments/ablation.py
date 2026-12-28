@@ -27,7 +27,7 @@ for m in MODELS:
     for name, gw in (("full", 1.0), ("full+tiles", 0.5), ("tiles", 0.0)):
         se.gw = gw
         ans = se.search(queries)
-        sc = se.frame_scores([q["text"] for q in queries])
+        sc = [order for _, order in se.rank([q["text"] for q in queries])]
         for a, s in zip(ans, sc):
             top = [f"{meta['frames'][i]['video_id']}@{meta['frames'][i]['time_s']:.1f}" for i in np.argsort(-s)[:4]]
             rows.append((tag, name, a["id"], top))
