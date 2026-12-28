@@ -3,7 +3,7 @@ import torch
 from PIL import Image
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
-VERIFIER = "Qwen/Qwen3-VL-4B-Instruct"
+VERIFIER = "Qwen/Qwen3-VL-2B-Instruct"
 
 ONE = ('Does this image show the following: "{q}"? Check every detail: objects, colours, clothing, '
        "positions and actions. Answer only Yes or No.")
