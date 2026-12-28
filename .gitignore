@@ -1,0 +1,15 @@
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+.env
+*.key
+videos/
+data/
+index/
+index_*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
