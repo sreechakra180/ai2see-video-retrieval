@@ -11,6 +11,12 @@ SEQ = ("These are {n} consecutive video frames, {gap:.1f} seconds apart, in time
        'following, or the moment it happens: "{q}"? Use the other frames only to judge motion. Check every detail: '
        "objects, colours, clothing, positions and actions. Answer only Yes or No.")
 
+STRICT = ('Description: "{q}". Compare it with the image word by word. If the image shows a different colour, a different '
+          "object, a different action or a different place than described, the description is wrong. "
+          "Is the description completely correct? Answer only Yes or No.")
+STRICT_SEQ = ("These are {n} consecutive video frames, {gap:.1f} seconds apart, in time order. " + STRICT.replace(
+    "the image shows", "the frames show").replace("the image", "the frames"))
+
 
 def load_clip(paths):
     """Middle frame at stored size, neighbours at half size: they only have to show motion."""
@@ -31,8 +37,9 @@ class Verifier:
         self.yes, self.no = ids(["Yes", "yes", " Yes"]), ids(["No", "no", " No"])
 
     @torch.inference_mode()
-    def score(self, text, clips, gap=0.5):
+    def score(self, text, clips, gap=0.5, strict=False):
         """clips: list of equally long image-path lists. Returns log-odds of Yes per clip."""
+        one, seq = (STRICT, STRICT_SEQ) if strict else (ONE, SEQ)
         out = []
         # Cap images, not clips, per batch: 4 clips x 3 full frames ran out of memory on a 16 GB T4.
         step = max(1, self.batch // len(clips[0])) if clips else 1
@@ -40,7 +47,7 @@ class Verifier:
             chunk = clips[i:i + step]
             prompts, images = [], []
             for paths in chunk:
-                q = (ONE if len(paths) == 1 else SEQ).format(q=text, n=len(paths), gap=gap)
+                q = (one if len(paths) == 1 else seq).format(q=text, n=len(paths), gap=gap)
                 msg = [{"role": "user", "content": [{"type": "image"}] * len(paths) + [{"type": "text", "text": q}]}]
                 prompts.append(self.proc.apply_chat_template(msg, tokenize=False, add_generation_prompt=True))
                 images.append(load_clip(paths))
