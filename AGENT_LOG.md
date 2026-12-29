@@ -10,3 +10,13 @@ The code was written with Claude Code (Anthropic), run and checked on Kaggle.
   wording instead: removing the "after ..." clause moved the answer from 34.0 s to 55.0 s. The query
   parser was added because of that result.
 - **Also caught:** the weight revision was saved as `null`; now read from the download cache.
+
+## Stage 2
+- **Instruction:** run the frozen baseline on the new queries first, look at the footage for one
+  miss, and write down the explanation and a prediction before changing any code.
+- **Check:** cut a strip of V4 at 2 fps and read the get-up moment off it (9.0-9.5 s). Compared
+  one frame against three frames with the same model, so that the reason for the fix was tested, not assumed.
+- **Decision:** the agent first proposed the 4B model with 24 candidates. The logs showed the right
+  frame at rank 6 or better, and 2B matching 4B, so the default became 2B with 12 candidates.
+- **Agent mistakes caught by running it:** the first version ran out of GPU memory (it capped
+  clips per batch, not images), and a wait loop that matched its own process name never ended.

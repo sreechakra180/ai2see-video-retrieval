@@ -23,12 +23,19 @@ encoder is chosen automatically (`--model` and `--device` override both).
    overlapping tiles with SigLIP2. Whole frames capture the scene, tiles keep small
    people and objects from vanishing when 1080p is shrunk to 384 px. Images are
    squashed, not centre-cropped, so the frame edges stay searchable.
-3. **Index.** `embeddings.npy` (float16), `meta.json` and 640 px thumbnails.
+3. **Index.** `embeddings.npy` (float16), `meta.json` and 1280 px frames.
    Search never opens the videos.
 4. **Query.** Command words ("Find", "Show") are dropped. A before/after clause is
    removed from the caption and becomes a time window around the event it names.
-5. **Score.** `0.5 * cosine(text, full frame) + 0.5 * best tile cosine`. It ranks
-   frames within a query. It is not a probability and is not comparable across queries.
+5. **First pass.** `0.5 * cosine(text, full frame) + 0.5 * best tile cosine` ranks
+   every frame and shortlists 12, at least 1 s apart.
+6. **Second pass.** Qwen3-VL-2B looks at each shortlisted frame together with the frame
+   before and after it and answers "does this show ...?" with yes or no. The log-odds of
+   yes picks the answer; neighbours of the best three are checked too. The output `score`
+   is that probability. It is the model's own confidence and is not calibrated.
+
+Without a GPU the second pass is off and the first-pass score is returned
+(`--verify on|off` overrides this).
 
 ## Stage 1 results
 
@@ -87,11 +94,84 @@ Removing the clause is what fixed it here. The time window agrees but was not ne
 on this example, so its value is still unproven. Reproduce with
 `python experiments/q05_probe.py index queries.json`.
 
-### Known limits
+### Known limits at Stage 1
 
 - Every query returns `FOUND`, even if nothing matches.
 - Direction ("left") is not modelled; a single frame carries little of it.
 - Q04 has the lowest score (0.11): the bench is small and partly hidden.
+
+## Stage 2: small objects and interactions
+
+The Stage 1 commit was run unchanged on all four clips and 13 queries before any edit
+(`results/stage2/baseline/`). Two answers were wrong or doubtful: Q13 and Q12.
+
+### The miss: Q13, "a person in a blue shirt getting up from the chair"
+
+The baseline returned V4 @ 15.5 s. The footage shows the person seated until 8.5 s,
+rising from 9.0 to 9.5 s and standing after 10 s. So it found the right person in the wrong state.
+
+![Q13 footage](results/stage2/q13_footage.jpg)
+
+*Explanation:* the score compares one still image with a caption. The person, shirt, chair
+and table are there for the whole clip, so nothing in the score depends on the verb.
+The right moment was in the shortlist, at rank 6: a ranking failure, not a recall failure.
+
+*Prediction, committed before the change was built* (`results/stage2/prediction.md`): a
+yes/no check that sees neighbouring frames moves Q13 into 7.5-12.5 s; the same check on
+a single frame helps less; static objects stay in the right clip; queries become slow.
+
+### Result
+
+Hit@1 against time spans read off the footage by eye (`experiments/labels.json`, used only
+for evaluation). First pass, index and candidates are the same in every row.
+
+| Second pass | Hit@1 | Q13 | s/query | Peak GPU memory |
+|---|---|---|---|---|
+| none (baseline ranking) | 11/13 | 15.5 s, wrong | 0.006 | not measured |
+| Qwen3-VL-4B, single frame | 11/13 | 13.5 s, wrong | 19.9 | 13.4 GB |
+| Qwen3-VL-4B, 3 frames | 12/13 | 9.0 s, right | 35.9 | 12.3 GB |
+| **Qwen3-VL-2B, 3 frames** | 12/13 | 9.5 s, right | 19.6 | 7.2 GB |
+
+All four predictions held. The same 4B model fails Q13 on one frame and gets it with three, so
+the gain comes from seeing motion, not from a larger model. The 2B model matched the 4B with
+about half the time and memory, so it is the default. Thirteen queries cannot separate the
+two models in general. Timings are from two processes sharing a 4-vCPU machine.
+
+Same candidate frames, first-pass order (top) and second-pass order (bottom):
+
+![Q13 before and after](results/stage2/before_after_Q13.jpg)
+
+**Still wrong: Q12, "reaching toward the drinks".** The answer is V3 @ 53.5 s. In the footage
+the person's hand is on the table from 42.5 to 50.5 s; at 53.5 s an arm is stretched out past
+the table without touching it (`results/stage2/q12_footage.jpg`). It looks like reaching, and every
+variant preferred it. The jacket also looks light blue only from about 52 s and nearly black
+before that, so the colour word pulls the same way. Counted as a miss.
+
+### Regressions and cost
+
+Q01-Q05 all stay correct. The exact times moved (Q01 46.0 to 35.5 s, Q04 25.0 to 54.5 s) because
+many frames satisfy those queries; each new frame was checked on the
+[contact sheet](results/stage2/contact_sheet.jpg). No query that was right became wrong.
+
+| | Stage 1 | Stage 2 |
+|---|---|---|
+| Indexing, 4 clips, 480 frames | 200.6 s | 219.4 s |
+| Index size | 32.4 MB | 94.7 MB |
+| Model load for search | 6.2 s | 12.2 s |
+| Warm query | 6.4 ms | 20.5 s |
+| Peak GPU memory for the verifier | none | 7.2 GB |
+
+The query cost is the weak point: about 18 clips per query at roughly 1 s each. A profile
+(`results/stage2/profile.txt`) puts 36% of that in the vision tower, 55% in the language model
+and 10% in image loading, so fewer tokens would help and faster loading would not.
+
+### Tests
+
+`python -m pytest -q tests` needs no weights or footage. The main test rebuilds the
+Q13 failure in miniature: a seated-then-standing clip whose first pass prefers a late standing
+frame. It asserts that the first pass alone gets it wrong and the second pass lands on the change.
+
+`notebooks/kaggle_runs.ipynb` is the raw Kaggle notebook with its outputs, failed runs included.
 
 ## Data and credits
 
@@ -100,4 +180,5 @@ To keep the supplied MP4s local, `experiments/fetch_clips.sh` rebuilt the same m
 from the public originals at the offsets in `CREDIT.txt`. Encoding differs from the
 supplied files, so scores may shift slightly; the timestamps use the same start.
 
-Models: SigLIP2 (Google, Apache 2.0) and CLIP (OpenAI, MIT) via Hugging Face Transformers.
+Models: SigLIP2 (Google, Apache 2.0), Qwen3-VL (Alibaba, Apache 2.0) and CLIP (OpenAI, MIT) via
+Hugging Face Transformers.

@@ -1,0 +1,268 @@
+{
+ "Q07": [
+  {
+   "frame": "V2@2.0",
+   "similarity": 0.1335,
+   "log_odds": 1.75
+  },
+  {
+   "frame": "V2@11.5",
+   "similarity": 0.1364,
+   "log_odds": 1.67
+  },
+  {
+   "frame": "V2@12.5",
+   "similarity": 0.1372,
+   "log_odds": 1.66
+  },
+  {
+   "frame": "V2@38.5",
+   "similarity": 0.136,
+   "log_odds": 1.58
+  },
+  {
+   "frame": "V2@12.0",
+   "similarity": 0.1354,
+   "log_odds": 1.42
+  },
+  {
+   "frame": "V2@13.0",
+   "similarity": 0.1363,
+   "log_odds": 1.34
+  },
+  {
+   "frame": "V2@11.0",
+   "similarity": 0.1358,
+   "log_odds": 1.11
+  },
+  {
+   "frame": "V2@1.5",
+   "similarity": 0.1309,
+   "log_odds": 0.88
+  },
+  {
+   "frame": "V2@24.5",
+   "similarity": 0.1323,
+   "log_odds": 0.42
+  },
+  {
+   "frame": "V2@23.5",
+   "similarity": 0.1325,
+   "log_odds": 0.2
+  },
+  {
+   "frame": "V2@0.5",
+   "similarity": 0.1356,
+   "log_odds": 0.13
+  },
+  {
+   "frame": "V2@2.5",
+   "similarity": 0.1317,
+   "log_odds": -0.09
+  },
+  {
+   "frame": "V2@3.5",
+   "similarity": 0.1333,
+   "log_odds": -0.66
+  },
+  {
+   "frame": "V2@25.5",
+   "similarity": 0.137,
+   "log_odds": -1.0
+  },
+  {
+   "frame": "V2@36.5",
+   "similarity": 0.1352,
+   "log_odds": -1.09
+  },
+  {
+   "frame": "V2@41.0",
+   "similarity": 0.1349,
+   "log_odds": -1.62
+  },
+  {
+   "frame": "V2@39.5",
+   "similarity": 0.1326,
+   "log_odds": -2.16
+  }
+ ],
+ "Q12": [
+  {
+   "frame": "V3@53.5",
+   "similarity": 0.1925,
+   "log_odds": 1.83
+  },
+  {
+   "frame": "V3@55.5",
+   "similarity": 0.1837,
+   "log_odds": 1.48
+  },
+  {
+   "frame": "V3@52.5",
+   "similarity": 0.1944,
+   "log_odds": 1.14
+  },
+  {
+   "frame": "V3@56.0",
+   "similarity": 0.1773,
+   "log_odds": 1.08
+  },
+  {
+   "frame": "V3@55.0",
+   "similarity": 0.1767,
+   "log_odds": 1.08
+  },
+  {
+   "frame": "V3@53.0",
+   "similarity": 0.1934,
+   "log_odds": 0.73
+  },
+  {
+   "frame": "V3@54.0",
+   "similarity": 0.1857,
+   "log_odds": 0.52
+  },
+  {
+   "frame": "V3@43.0",
+   "similarity": 0.1863,
+   "log_odds": -0.05
+  },
+  {
+   "frame": "V3@52.0",
+   "similarity": 0.1931,
+   "log_odds": -0.34
+  },
+  {
+   "frame": "V3@38.5",
+   "similarity": 0.1857,
+   "log_odds": -0.84
+  },
+  {
+   "frame": "V3@34.5",
+   "similarity": 0.1834,
+   "log_odds": -1.08
+  },
+  {
+   "frame": "V3@33.5",
+   "similarity": 0.1854,
+   "log_odds": -1.53
+  },
+  {
+   "frame": "V3@48.5",
+   "similarity": 0.1848,
+   "log_odds": -1.7
+  },
+  {
+   "frame": "V3@51.0",
+   "similarity": 0.1825,
+   "log_odds": -1.73
+  },
+  {
+   "frame": "V3@49.5",
+   "similarity": 0.1851,
+   "log_odds": -1.84
+  },
+  {
+   "frame": "V3@42.0",
+   "similarity": 0.1833,
+   "log_odds": -1.94
+  },
+  {
+   "frame": "V3@46.5",
+   "similarity": 0.1842,
+   "log_odds": -2.34
+  }
+ ],
+ "Q13": [
+  {
+   "frame": "V4@9.5",
+   "similarity": 0.157,
+   "log_odds": 2.69
+  },
+  {
+   "frame": "V4@38.0",
+   "similarity": 0.1564,
+   "log_odds": 0.39
+  },
+  {
+   "frame": "V4@38.5",
+   "similarity": 0.1491,
+   "log_odds": 0.36
+  },
+  {
+   "frame": "V4@15.5",
+   "similarity": 0.1615,
+   "log_odds": 0.34
+  },
+  {
+   "frame": "V4@9.0",
+   "similarity": 0.1486,
+   "log_odds": 0.06
+  },
+  {
+   "frame": "V4@32.5",
+   "similarity": 0.1558,
+   "log_odds": 0.05
+  },
+  {
+   "frame": "V4@37.5",
+   "similarity": 0.1529,
+   "log_odds": -0.06
+  },
+  {
+   "frame": "V4@10.0",
+   "similarity": 0.1507,
+   "log_odds": -0.11
+  },
+  {
+   "frame": "V4@15.0",
+   "similarity": 0.1593,
+   "log_odds": -0.16
+  },
+  {
+   "frame": "V4@13.5",
+   "similarity": 0.1585,
+   "log_odds": -0.22
+  },
+  {
+   "frame": "V4@28.5",
+   "similarity": 0.1561,
+   "log_odds": -0.25
+  },
+  {
+   "frame": "V4@35.5",
+   "similarity": 0.1568,
+   "log_odds": -0.62
+  },
+  {
+   "frame": "V4@16.0",
+   "similarity": 0.1504,
+   "log_odds": -0.62
+  },
+  {
+   "frame": "V4@17.0",
+   "similarity": 0.1579,
+   "log_odds": -0.8
+  },
+  {
+   "frame": "V4@34.5",
+   "similarity": 0.1595,
+   "log_odds": -0.86
+  },
+  {
+   "frame": "V4@39.0",
+   "similarity": 0.1571,
+   "log_odds": -0.89
+  },
+  {
+   "frame": "V4@0.5",
+   "similarity": 0.1552,
+   "log_odds": -1.64
+  },
+  {
+   "frame": "V4@54.0",
+   "similarity": 0.1551,
+   "log_odds": -1.69
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+Qwen3-VL-2B, 3-frame clips, one T4, fp16, sdpa (experiments/profile_verifier.py)
+tokens per clip 1400, image patches 5280
+decode + resize    46 ms/clip
+processor          57 ms/clip
+vision tower      380 ms/clip
+model total       965 ms/clip (includes the vision tower)
