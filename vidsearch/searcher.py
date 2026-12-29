@@ -14,10 +14,11 @@ from .query import Query, parse
 
 class Searcher:
     def __init__(self, index, device="auto", global_weight=0.5, encoder=None, temporal=True,
-                 verifier=None, candidates=12, context=1):
+                 verifier=None, candidates=12, context=1, reject_below=0.0):
         self.meta, self.emb = store.load(index)
         self.dir = Path(index) / "frames"
         self.verifier, self.candidates, self.context = verifier, candidates, context
+        self.reject_below = reject_below  # log-odds; 0 means "no" is more likely than "yes"
         self.gw, self.temporal = global_weight, temporal
         self.enc = encoder or Encoder(self.meta["model"], device)
         self.vid = np.array([f["video_id"] for f in self.meta["frames"]])
@@ -110,6 +111,9 @@ class Searcher:
             if self.verifier:
                 odds = self.verify(parse(str(q.get("text", ""))).caption, order)
                 i = max(odds, key=lambda j: (odds[j], order[j]))
+                if odds[i] < self.reject_below:
+                    out.append({"id": q["id"], "status": "NOT_FOUND"})
+                    continue
                 score = 1 / (1 + np.exp(-odds[i]))
             f = self.meta["frames"][i]
             out.append({"id": q["id"], "status": "FOUND", "video_id": f["video_id"], "time_s": f["time_s"],

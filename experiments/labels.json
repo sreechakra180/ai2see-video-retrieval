@@ -1,5 +1,5 @@
 {
- "_note": "Acceptable answer spans [video, start_s, end_s], read off the footage by eye. Evaluation only; never read by main.py or vidsearch.",
+ "_note": "Acceptable answer spans [video, start_s, end_s], read off the footage by eye. An empty list means the event is absent. Evaluation only; never read by main.py or vidsearch.",
  "Q01": [["V1", 0, 60]],
  "Q02": [["V2", 13.5, 22.0]],
  "Q03": [["V2", 31.0, 38.0]],
@@ -12,5 +12,12 @@
  "Q10": [["V3", 0, 11.0]],
  "Q11": [["V4", 26.5, 33.0]],
  "Q12": [["V3", 42.5, 46.5]],
- "Q13": [["V4", 8.75, 10.0]]
+ "Q13": [["V4", 8.75, 10.0]],
+ "Q14": [],
+ "Q15": [["V1", 0, 60]],
+ "Q16": [],
+ "Q17": [["V1", 0, 60]],
+ "Q18": [],
+ "Q19": [["V4", 0.5, 2.0], ["V4", 3.5, 4.5], ["V4", 50.5, 51.75]],
+ "Q20": []
 }

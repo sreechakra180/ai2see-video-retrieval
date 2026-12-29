@@ -1,0 +1,20 @@
+"""Score answers.json files against labels.json. usage: python experiments/evaluate.py ANSWERS.json [ANSWERS.json ...]"""
+import json
+import sys
+from pathlib import Path
+
+labels = json.loads((Path(__file__).parent / "labels.json").read_text(encoding="utf-8"))
+for path in sys.argv[1:]:
+    n = {"right moment": 0, "wrong moment": 0, "genuine match lost": 0, "false match": 0, "correctly rejected": 0}
+    detail = []
+    for a in json.loads(Path(path).read_text(encoding="utf-8")):
+        spans, found = labels[a["id"]], a["status"] == "FOUND"
+        if spans:
+            hit = found and any(a["video_id"] == v and lo <= a["time_s"] <= hi for v, lo, hi in spans)
+            k = "right moment" if hit else "wrong moment" if found else "genuine match lost"
+        else:
+            k = "false match" if found else "correctly rejected"
+        n[k] += 1
+        if k in ("wrong moment", "genuine match lost", "false match"):
+            detail.append(f"{a['id']} {k}" + (f" ({a['video_id']} @ {a['time_s']})" if found else ""))
+    print(f"{path}\n  " + ", ".join(f"{k}: {v}" for k, v in n.items()) + "\n  " + "; ".join(detail))

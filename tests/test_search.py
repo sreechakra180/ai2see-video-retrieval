@@ -44,6 +44,15 @@ def test_action_is_found_although_the_first_pass_prefers_a_later_frame(tmp_path)
     assert ans["video_id"] == "V1" and 2.5 <= ans["time_s"] <= 3.0
 
 
+def test_absent_event_is_rejected_and_the_format_is_exact(tmp_path):
+    """No clip shows the change once the seated frames are gone from the archive."""
+    idx = make_index(tmp_path)
+    se = Searcher(idx, encoder=FakeEncoder(), verifier=FakeVerifier())
+    se.clip = lambda i: [i]  # a single frame can never show the change
+    assert se.search(Q) == [{"id": "x", "status": "NOT_FOUND"}]
+    assert Searcher(idx, encoder=FakeEncoder()).search(Q)[0]["status"] == "FOUND"  # no verifier, no rejection
+
+
 def test_context_never_crosses_into_another_video(tmp_path):
     se = Searcher(make_index(tmp_path), encoder=FakeEncoder(), context=1)
     assert se.clip(19) == [18, 19, 19] and se.clip(20) == [20, 20, 21] and se.clip(0) == [0, 0, 1]
