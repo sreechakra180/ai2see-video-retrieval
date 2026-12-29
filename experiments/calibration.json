@@ -1,0 +1,114 @@
+[
+ {
+  "id": "P01",
+  "text": "Find an orange boom lift parked behind a row of cars."
+ },
+ {
+  "id": "P02",
+  "text": "Find a dark red SUV parked next to the grass."
+ },
+ {
+  "id": "P03",
+  "text": "Find a white mobile home at the edge of the parking lot."
+ },
+ {
+  "id": "P04",
+  "text": "Find a pedestrian walking alone on the parking lot."
+ },
+ {
+  "id": "P05",
+  "text": "Find a basketball hoop hanging above the gym floor."
+ },
+ {
+  "id": "P06",
+  "text": "Find rows of dark chairs set up on the gym floor."
+ },
+ {
+  "id": "P07",
+  "text": "Find a person in black walking across the gym floor."
+ },
+ {
+  "id": "P08",
+  "text": "Find a person in a denim jacket leaning over the table with the drinks."
+ },
+ {
+  "id": "P09",
+  "text": "Find a man in a gray sweatshirt standing at the snack table."
+ },
+ {
+  "id": "P10",
+  "text": "Find a black jacket draped over a chair in the hallway."
+ },
+ {
+  "id": "P11",
+  "text": "Find a gray trash can next to the table in the hallway."
+ },
+ {
+  "id": "P12",
+  "text": "Find a man in a gray sweatshirt stretching an arm out over the snack table."
+ },
+ {
+  "id": "P13",
+  "text": "Find a person sitting with their feet up in the waiting room."
+ },
+ {
+  "id": "P14",
+  "text": "Find glass double doors in the waiting room."
+ },
+ {
+  "id": "N01",
+  "text": "Find a green boom lift parked behind a row of cars."
+ },
+ {
+  "id": "N02",
+  "text": "Find a yellow taxi parked next to the grass."
+ },
+ {
+  "id": "N03",
+  "text": "Find a motorcycle driving through the parking lot."
+ },
+ {
+  "id": "N04",
+  "text": "Find a person walking a dog on the parking lot."
+ },
+ {
+  "id": "N05",
+  "text": "Find people playing basketball on the gym floor."
+ },
+ {
+  "id": "N06",
+  "text": "Find rows of white chairs set up on the gym floor."
+ },
+ {
+  "id": "N07",
+  "text": "Find a person in a yellow raincoat walking across the gym floor."
+ },
+ {
+  "id": "N08",
+  "text": "Find a person mopping the gym floor."
+ },
+ {
+  "id": "N09",
+  "text": "Find a man in a red sweatshirt standing at the snack table."
+ },
+ {
+  "id": "N10",
+  "text": "Find a white lab coat draped over a chair in the hallway."
+ },
+ {
+  "id": "N11",
+  "text": "Find a bicycle leaning against the lockers."
+ },
+ {
+  "id": "N12",
+  "text": "Find a person opening one of the lockers."
+ },
+ {
+  "id": "N13",
+  "text": "Find a child pushing a stroller through the waiting room."
+ },
+ {
+  "id": "N14",
+  "text": "Find a person lying down asleep on a bench in the waiting room."
+ }
+]
