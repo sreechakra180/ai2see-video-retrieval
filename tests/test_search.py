@@ -18,7 +18,11 @@ class FakeEncoder:
 class FakeVerifier:
     """Says yes only when the clip spans the seated -> standing change."""
 
-    def score(self, text, clips, gap):
+    strict_yes = range(99)  # frame numbers that pass the strict single-frame question
+
+    def score(self, text, clips, gap=0.5, strict=False):
+        if strict:
+            return [1.0 if int(c[0].stem.split("_")[-1]) in self.strict_yes else -1.0 for c in clips]
         self.clips = [[p.name for p in c] for c in clips]
         return [5.0 if any("sit" in n for n in c) and any("stand" in n for n in c) else -5.0 for c in self.clips]
 
@@ -51,6 +55,21 @@ def test_absent_event_is_rejected_and_the_format_is_exact(tmp_path):
     se.clip = lambda i: [i]  # a single frame can never show the change
     assert se.search(Q) == [{"id": "x", "status": "NOT_FOUND"}]
     assert Searcher(idx, encoder=FakeEncoder()).search(Q)[0]["status"] == "FOUND"  # no verifier, no rejection
+
+
+def test_strict_question_can_reject_or_move_to_the_next_best_moment(tmp_path):
+    """Near-miss handling: frames pass the first question but a detail is wrong."""
+    idx, v = make_index(tmp_path), FakeVerifier()
+    se, v.strict_yes = Searcher(idx, encoder=FakeEncoder(), verifier=v), ()
+    order = np.arange(len(se.t), dtype=float)
+    odds = {4: 6.0, 5: 5.5, 10: 5.0, 15: 4.0, 18: 3.0, 19: -2.0}
+    assert se.decide("x", odds, order) is None
+    v.strict_yes = (10, 18)
+    assert se.decide("x", odds, order) == 10  # frame 5 is within 1 s of 4, so 4, 10 and 15 are the three moments
+    v.strict_yes = (18, 19)
+    assert se.decide("x", odds, order) is None  # fourth moment and rejected frames are never used
+    se.strict_below = None
+    assert se.decide("x", odds, order) == 4
 
 
 def test_context_never_crosses_into_another_video(tmp_path):
