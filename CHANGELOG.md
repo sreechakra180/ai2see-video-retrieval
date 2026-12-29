@@ -12,3 +12,9 @@
 - New options `--verify auto|on|off` and `--candidates N`. Commands and output format are unchanged.
 - Added tests, evaluation labels and `experiments/setup.sh` to rebuild a machine from scratch.
 - To reproduce Stage 1: `git checkout a53ceb7`, or `--verify off` for the same ranking.
+
+## Stage 3: no matching evidence
+- Requests without evidence return `{"id": ..., "status": "NOT_FOUND"}`. The FOUND format is unchanged.
+- Added a strict single-frame question on the best three moments, and the option `--strict-below LOGODDS|off`.
+- Added calibration and held-out requests, an evaluator and two rejection tests.
+- To reproduce the Stage 2 answers: `git checkout 481393f`.

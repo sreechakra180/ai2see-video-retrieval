@@ -20,3 +20,11 @@ The code was written with Claude Code (Anthropic), run and checked on Kaggle.
   frame at rank 6 or better, and 2B matching 4B, so the default became 2B with 12 candidates.
 - **Agent mistakes caught by running it:** the first version ran out of GPU memory (it capped
   clips per batch, not images), and a wait loop that matched its own process name never ended.
+
+## Stage 3
+- **Instruction:** save the old answers first, then choose a rejection rule on requests that are not in the assessment.
+- **Check:** scored 28 self-written requests. The plain yes/no score accepted a white coat where the coat is black, so a
+  word-by-word question was compared across crops, frame counts and model sizes.
+- **Decision:** the strict rule lost Q04. The agent proposed a looser cut that saved it, but that cut was chosen after seeing
+  Q04. Three rules were committed with a decision criterion and tested on 24 new requests. The looser cut
+  did worse, so the strict one was kept and the loss of Q04 reported.

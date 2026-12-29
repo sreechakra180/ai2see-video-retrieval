@@ -171,6 +171,63 @@ and 10% in image loading, so fewer tokens would help and faster loading would no
 Q13 failure in miniature: a seated-then-standing clip whose first pass prefers a late standing
 frame. It asserts that the first pass alone gets it wrong and the second pass lands on the change.
 
+## Stage 3: knowing when nothing matches
+
+The Stage 2 system always answers, so all four absent requests (Q14, Q16, Q18, Q20) came back as FOUND.
+Its answers were saved first in `results/stage3/baseline/`.
+
+**Rule.** A request returns `NOT_FOUND` when either check fails:
+1. The best frame of the second pass has log-odds below 0, meaning "no" is likelier than "yes".
+2. None of the best three moments (at least 1 s apart) passes a stricter question on the single frame:
+   compare the description word by word; any different colour, object, action or place makes it wrong.
+
+The first moment that passes is returned. With `--verify off`, or without a GPU, nothing is rejected: first-pass
+similarity cannot separate present from absent (AUC 0.58).
+
+**How it was selected.** The agent wrote 28 calibration requests about the same clips (`experiments/calibration.json`,
+14 present, 14 absent, many of them one-word swaps). Results there, at a cut of 0:
+
+| Check, 2B model | AUC | Errors of 28 |
+|---|---|---|
+| Second-pass score | 0.949 | 4 false matches (green boom lift, white chairs, white coat, person asleep) |
+| Strict question, one frame | 0.985 | 1 genuine lost (P08) |
+| Strict question, zoomed crop | 0.969 | 3 genuine lost |
+| Strict question, three frames | | 5 false matches |
+| Strict question, one frame, 4B model | 0.969 | 3 |
+
+The 4B model was not better, so the 2B stays.
+
+**Separate check.** The strict question rejects Q04, a genuine match (log-odds -0.25, -0.22, -0.91). A looser cut
+of -0.4 would save it, but that number comes from looking at Q04. So 24 more requests, the three rules and the
+way to choose were committed first (`results/stage3/heldout_plan.md`, commit 06218e3), then run once:
+
+| Rule | Calibration (28) | Held-out (24) | Assessment (20) |
+|---|---|---|---|
+| A: second-pass score only | 4 false | 5 false | 0 |
+| **B: A + strict, cut 0 (shipped)** | 1 lost | 1 lost, 1 false | 1 lost (Q04) |
+| C: A + strict, cut -0.4 | 1 lost | 3 false | 0 |
+
+B had the fewest held-out errors, so B ships although A and C look better on the 20 assessment queries.
+Differences of one or two requests are small; all three sets use the same four clips.
+`--strict-below -0.4` gives rule C and `--strict-below off` gives rule A.
+
+**Effect on the 20 queries**, from the saved scores of the run above:
+
+| | Baseline | Rule B |
+|---|---|---|
+| False matches rejected (of 4) | 0 | 4 |
+| Genuine matches lost (of 16) | 0 | 1 (Q04) |
+| Right moment (of 16) | 15 | 14 |
+| Wrong moment | 1 (Q12) | 1 (Q12) |
+
+**Not yet run:** the final command-line run with rule B. The Kaggle session was lost before it finished, so the
+right-hand column is computed from saved scores, not read from an `answers.json`.
+
+**Known failures.** Q04: the bench is pink and small in the frame, and "pink or red" may read as a mismatch (not tested).
+P52, a white SUV beside an orange boom lift, is lost in the same way. N59, "two people in white clothes", is
+accepted although the pair wears dark clothes. The strict question sees one frame, so an action that needs motion could be
+rejected wrongly; Q13 passes, but that is one example.
+
 `notebooks/kaggle_runs.ipynb` is the raw Kaggle notebook with its outputs, failed runs included.
 
 ## Data and credits
