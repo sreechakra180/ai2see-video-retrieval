@@ -18,3 +18,10 @@
 - Added a strict single-frame question on the best three moments, and the option `--strict-below LOGODDS|off`.
 - Added calibration and held-out requests, an evaluator and two rejection tests.
 - To reproduce the Stage 2 answers: `git checkout 481393f`.
+
+## Stage 4: event order and repeated search
+- The second pass scans 800 px images instead of 1280 px. The strict question still sees full size.
+- New option `--scan-side PIXELS`, default 800; `--scan-side 0` gives the Stage 3 answers and speed.
+- Added labels for Q21-Q24, 24 event-order requests, a latency benchmark and `experiments/explain.py`.
+- Tried and removed: two new versions of the before/after windows, and screening candidates on one small image.
+- The two commands and the output format are unchanged. To reproduce Stage 3: `git checkout a82dc2c`.

@@ -20,7 +20,7 @@ class Searcher:
         self.meta, self.emb = store.load(index)
         self.dir = Path(index) / "frames"
         self.verifier, self.candidates, self.context = verifier, candidates, context
-        # Longest image side in the second-pass scan (0 = stored size): fewer image tokens, about 2.5x faster.
+        # Longest image side in the second-pass scan (0 = stored size): fewer image tokens, about 2.4x faster.
         # The strict question always gets the stored size.
         self.scan_side = scan_side
         # Log-odds cuts for NOT_FOUND. 0 means "no" is as likely as "yes"; strict_below=None skips the strict question.

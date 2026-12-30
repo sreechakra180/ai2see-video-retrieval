@@ -31,9 +31,9 @@ encoder is chosen automatically (`--model` and `--device` override both).
    every frame and shortlists 12, at least 1 s apart.
 6. **Second pass.** Qwen3-VL-2B looks at each shortlisted frame together with the frame
    before and after it and answers "does this show ...?" with yes or no. The log-odds of
-   yes picks the answer; neighbours of the best three are checked too. The output `score`
-   is that probability. It is the model's own confidence and is not calibrated.
-7. **Decision.** The best three moments get a stricter question on a single frame. The first that passes is
+   yes picks the answer; neighbours of the best three are checked too. Images are shrunk to
+   800 px for this scan (see Stage 4). The output `score` is that probability. It is the model's own confidence and is not calibrated.
+7. **Decision.** The best three moments get a stricter question on a single full-size frame. The first that passes is
    returned; if none does, the answer is `NOT_FOUND` (see Stage 3).
 
 Without a GPU the second pass is off and the first-pass score is returned
@@ -235,7 +235,27 @@ P52, a white SUV beside an orange boom lift, is lost in the same way. N59, "two 
 accepted although the pair wears dark clothes. The strict question sees one frame, so an action that needs motion could be
 rejected wrongly; Q13 passes, but that is one example.
 
-`notebooks/kaggle_runs.ipynb` is the raw Kaggle notebook with its outputs, failed runs included.
+## Stage 4: event order and repeated search
+
+The two-page report is [REPORT.md](REPORT.md). In short, on one T4 with the same index and the same 24 queries:
+
+| | Stage 3 | Stage 4 |
+|---|---|---|
+| Warm query, median / p95 | 21.4 / 22.9 s | 8.8 / 9.3 s |
+| Cold start | 63.1 s | 35.8 s |
+| Errors on 76 self-written requests | 15 | 15 |
+| Public queries: right moment, of 20 with a match | 17 | 16 |
+| Public queries: absent requests rejected | 4 of 4 | 4 of 4 |
+
+The change is one setting, `--scan-side 800`: the second pass scans smaller images, the strict question keeps full size.
+It recovers Q04 and loses Q07 and Q24. Attempts to improve before/after requests did not help and were removed.
+Files: [answers](results/stage4/answers.json), [contact sheet](results/stage4/contact_sheet.jpg),
+[baseline timing](results/stage4/bench_submitted.json), [final timing](results/stage4/bench_new.json), [plan](results/stage4/plan.md).
+
+## Notebook
+
+`notebooks/kaggle_runs.ipynb` is the raw Kaggle notebook of Stages 1-3 with its outputs, failed runs included. Stage 4 ran through
+`experiments/stage4_*.sh`; their outputs are in `results/stage4/`.
 
 ## Data and credits
 

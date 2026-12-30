@@ -28,3 +28,18 @@ The code was written with Claude Code (Anthropic), run and checked on Kaggle.
 - **Decision:** the strict rule lost Q04. The agent proposed a looser cut that saved it, but that cut was chosen after seeing
   Q04. Three rules were committed with a decision criterion and tested on 24 new requests. The looser cut
   did worse, so the strict one was kept and the loss of Q04 reported.
+
+## Stage 4
+- **Instruction:** label the new events from the footage and write the selection rules down before reading any result, then
+  work on accuracy (event order) and speed (repeated search) separately.
+- **Rejected suggestion:** a sub-agent wrote a 117-line before/after parser with new time windows. It read well and its own tests
+  passed. A second agent-written version did the same in 74 lines. On 12 development requests the right moment stayed in the
+  shortlist for 6 of 9 with the submitted code and 4 of 9 with either new one. In final answers they made 6, 7 and 6 errors.
+  Both were removed.
+- **Changed suggestion:** the agent's first speed-up screened candidates on one small image each, with an estimated 15-17 s per query.
+  Measured, it needed 16.0 s and could drop the best frame. Keeping every candidate and shrinking all images gave 7.9 s with the
+  same number of errors on the same 40 requests.
+- **Accepted with a known cost:** 800 px was fixed by the written rule before the public queries were scored. It then lost Q07 and Q24
+  and recovered Q04. The setting was not changed after seeing that.
+- **Agent mistakes caught by checking:** two tests failed on first run because the tests were wrong, not the code (one fake model
+  rejected everything; one expected Q24 to have no label). The plan first said 48 guard requests; there are 36.

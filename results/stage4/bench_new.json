@@ -1,0 +1,618 @@
+{
+ "repo": "7cabd6fe6a44130011f3f6b2dfc2b3324afda916",
+ "gpu": "Tesla T4",
+ "queries": 24,
+ "passes": 3,
+ "searcher": {},
+ "verifier": {},
+ "index": {
+  "frames_processed": 480,
+  "crops_per_frame": 7,
+  "model_load_s": 4.9,
+  "indexing_s": 214.47,
+  "index_size_mb": 94.72
+ },
+ "cold_start_s": [
+  35.75,
+  36.5,
+  35.58
+ ],
+ "warm_median_s": 8.8,
+ "warm_p95_s": 9.275,
+ "warm_mean_s": 8.492,
+ "warm_max_s": 9.415,
+ "median_per_pass_s": [
+  8.907,
+  8.786,
+  8.762
+ ],
+ "clips_per_query": 19.79,
+ "peak_gpu_gb": 7.64,
+ "same_answers_every_pass": true,
+ "answers": [
+  {
+   "id": "Q01",
+   "status": "FOUND",
+   "video_id": "V1",
+   "time_s": 46.5,
+   "score": 0.9997
+  },
+  {
+   "id": "Q02",
+   "status": "FOUND",
+   "video_id": "V2",
+   "time_s": 16.5,
+   "score": 0.9989
+  },
+  {
+   "id": "Q03",
+   "status": "FOUND",
+   "video_id": "V2",
+   "time_s": 34.5,
+   "score": 0.9995
+  },
+  {
+   "id": "Q04",
+   "status": "FOUND",
+   "video_id": "V1",
+   "time_s": 1.5,
+   "score": 0.9997
+  },
+  {
+   "id": "Q05",
+   "status": "FOUND",
+   "video_id": "V2",
+   "time_s": 56.0,
+   "score": 0.9974
+  },
+  {
+   "id": "Q06",
+   "status": "FOUND",
+   "video_id": "V1",
+   "time_s": 3.5,
+   "score": 0.9806
+  },
+  {
+   "id": "Q07",
+   "status": "NOT_FOUND"
+  },
+  {
+   "id": "Q08",
+   "status": "FOUND",
+   "video_id": "V3",
+   "time_s": 26.0,
+   "score": 0.9959
+  },
+  {
+   "id": "Q09",
+   "status": "FOUND",
+   "video_id": "V4",
+   "time_s": 44.0,
+   "score": 0.9997
+  },
+  {
+   "id": "Q10",
+   "status": "FOUND",
+   "video_id": "V3",
+   "time_s": 0.5,
+   "score": 0.9627
+  },
+  {
+   "id": "Q11",
+   "status": "FOUND",
+   "video_id": "V4",
+   "time_s": 30.5,
+   "score": 0.9809
+  },
+  {
+   "id": "Q12",
+   "status": "FOUND",
+   "video_id": "V3",
+   "time_s": 53.5,
+   "score": 0.8723
+  },
+  {
+   "id": "Q13",
+   "status": "FOUND",
+   "video_id": "V4",
+   "time_s": 9.5,
+   "score": 0.9219
+  },
+  {
+   "id": "Q14",
+   "status": "NOT_FOUND"
+  },
+  {
+   "id": "Q15",
+   "status": "FOUND",
+   "video_id": "V1",
+   "time_s": 15.0,
+   "score": 0.997
+  },
+  {
+   "id": "Q16",
+   "status": "NOT_FOUND"
+  },
+  {
+   "id": "Q17",
+   "status": "FOUND",
+   "video_id": "V1",
+   "time_s": 52.5,
+   "score": 0.9992
+  },
+  {
+   "id": "Q18",
+   "status": "NOT_FOUND"
+  },
+  {
+   "id": "Q19",
+   "status": "FOUND",
+   "video_id": "V4",
+   "time_s": 51.5,
+   "score": 0.9976
+  },
+  {
+   "id": "Q20",
+   "status": "NOT_FOUND"
+  },
+  {
+   "id": "Q21",
+   "status": "FOUND",
+   "video_id": "V2",
+   "time_s": 56.0,
+   "score": 0.9878
+  },
+  {
+   "id": "Q22",
+   "status": "FOUND",
+   "video_id": "V2",
+   "time_s": 16.5,
+   "score": 0.8775
+  },
+  {
+   "id": "Q23",
+   "status": "FOUND",
+   "video_id": "V4",
+   "time_s": 53.0,
+   "score": 0.7432
+  },
+  {
+   "id": "Q24",
+   "status": "NOT_FOUND"
+  }
+ ],
+ "rows": [
+  {
+   "pass": 0,
+   "id": "Q01",
+   "s": 9.3122,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q02",
+   "s": 9.4083,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q03",
+   "s": 8.9078,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q04",
+   "s": 8.885,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q05",
+   "s": 8.4848,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q06",
+   "s": 8.4021,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q07",
+   "s": 6.8904,
+   "clips": 18
+  },
+  {
+   "pass": 0,
+   "id": "Q08",
+   "s": 8.9908,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q09",
+   "s": 9.0698,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q10",
+   "s": 9.4145,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q11",
+   "s": 8.9056,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q12",
+   "s": 8.9216,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q13",
+   "s": 9.1504,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q14",
+   "s": 7.0584,
+   "clips": 18
+  },
+  {
+   "pass": 0,
+   "id": "Q15",
+   "s": 9.1216,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q16",
+   "s": 7.0296,
+   "clips": 18
+  },
+  {
+   "pass": 0,
+   "id": "Q17",
+   "s": 9.0856,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q18",
+   "s": 6.9749,
+   "clips": 18
+  },
+  {
+   "pass": 0,
+   "id": "Q19",
+   "s": 9.0197,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q20",
+   "s": 6.5665,
+   "clips": 17
+  },
+  {
+   "pass": 0,
+   "id": "Q21",
+   "s": 8.7721,
+   "clips": 20
+  },
+  {
+   "pass": 0,
+   "id": "Q22",
+   "s": 9.2823,
+   "clips": 21
+  },
+  {
+   "pass": 0,
+   "id": "Q23",
+   "s": 8.3853,
+   "clips": 19
+  },
+  {
+   "pass": 0,
+   "id": "Q24",
+   "s": 8.0852,
+   "clips": 18
+  },
+  {
+   "pass": 1,
+   "id": "Q01",
+   "s": 8.7383,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q02",
+   "s": 8.7373,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q03",
+   "s": 8.7985,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q04",
+   "s": 9.1301,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q05",
+   "s": 8.8188,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q06",
+   "s": 8.7061,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q07",
+   "s": 7.0843,
+   "clips": 18
+  },
+  {
+   "pass": 1,
+   "id": "Q08",
+   "s": 9.169,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q09",
+   "s": 9.0799,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q10",
+   "s": 9.2699,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q11",
+   "s": 8.7287,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q12",
+   "s": 8.8262,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q13",
+   "s": 9.1099,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q14",
+   "s": 7.093,
+   "clips": 18
+  },
+  {
+   "pass": 1,
+   "id": "Q15",
+   "s": 9.2091,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q16",
+   "s": 7.0969,
+   "clips": 18
+  },
+  {
+   "pass": 1,
+   "id": "Q17",
+   "s": 9.1776,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q18",
+   "s": 6.978,
+   "clips": 18
+  },
+  {
+   "pass": 1,
+   "id": "Q19",
+   "s": 9.0904,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q20",
+   "s": 6.5748,
+   "clips": 17
+  },
+  {
+   "pass": 1,
+   "id": "Q21",
+   "s": 8.7732,
+   "clips": 20
+  },
+  {
+   "pass": 1,
+   "id": "Q22",
+   "s": 9.1842,
+   "clips": 21
+  },
+  {
+   "pass": 1,
+   "id": "Q23",
+   "s": 8.3723,
+   "clips": 19
+  },
+  {
+   "pass": 1,
+   "id": "Q24",
+   "s": 8.0328,
+   "clips": 18
+  },
+  {
+   "pass": 2,
+   "id": "Q01",
+   "s": 8.7386,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q02",
+   "s": 8.7701,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q03",
+   "s": 8.8018,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q04",
+   "s": 9.061,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q05",
+   "s": 8.7439,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q06",
+   "s": 8.7332,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q07",
+   "s": 7.1562,
+   "clips": 18
+  },
+  {
+   "pass": 2,
+   "id": "Q08",
+   "s": 9.1433,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q09",
+   "s": 9.0423,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q10",
+   "s": 9.2383,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q11",
+   "s": 8.7493,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q12",
+   "s": 8.852,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q13",
+   "s": 9.1092,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q14",
+   "s": 7.0698,
+   "clips": 18
+  },
+  {
+   "pass": 2,
+   "id": "Q15",
+   "s": 9.2357,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q16",
+   "s": 7.0874,
+   "clips": 18
+  },
+  {
+   "pass": 2,
+   "id": "Q17",
+   "s": 9.1491,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q18",
+   "s": 6.9997,
+   "clips": 18
+  },
+  {
+   "pass": 2,
+   "id": "Q19",
+   "s": 9.0798,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q20",
+   "s": 6.5929,
+   "clips": 17
+  },
+  {
+   "pass": 2,
+   "id": "Q21",
+   "s": 8.7547,
+   "clips": 20
+  },
+  {
+   "pass": 2,
+   "id": "Q22",
+   "s": 9.1689,
+   "clips": 21
+  },
+  {
+   "pass": 2,
+   "id": "Q23",
+   "s": 8.2837,
+   "clips": 19
+  },
+  {
+   "pass": 2,
+   "id": "Q24",
+   "s": 7.9774,
+   "clips": 18
+  }
+ ]
+}
