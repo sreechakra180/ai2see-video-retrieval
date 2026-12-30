@@ -1,0 +1,8 @@
+{"queries": 36, "model_load_s": 11.5, "warm_ms_per_query": 20513.21}
+guard/baseline.json
+  right moment: 15, wrong moment: 1, genuine match lost: 5, false match: 2, correctly rejected: 13
+  P52 genuine match lost; N59 false match (V3 @ 28.0); H02 genuine match lost; H03 wrong moment (V4 @ 51.5); H04 genuine match lost; H07 genuine match lost; H09 genuine match lost; H11 false match (V4 @ 14.5)
+{"queries": 36, "model_load_s": 11.56, "warm_ms_per_query": 7603.94}
+guard/s800.json
+  right moment: 14, wrong moment: 1, genuine match lost: 6, false match: 1, correctly rejected: 14
+  P52 genuine match lost; H02 genuine match lost; H03 genuine match lost; H04 genuine match lost; H06 wrong moment (V1 @ 1.5); H07 genuine match lost; H09 genuine match lost; H11 false match (V4 @ 6.5)

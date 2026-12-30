@@ -1,0 +1,152 @@
+[
+ {
+  "id": "Q01",
+  "status": "FOUND",
+  "video_id": "V1",
+  "time_s": 46.5,
+  "score": 0.9997
+ },
+ {
+  "id": "Q02",
+  "status": "FOUND",
+  "video_id": "V2",
+  "time_s": 16.5,
+  "score": 0.9989
+ },
+ {
+  "id": "Q03",
+  "status": "FOUND",
+  "video_id": "V2",
+  "time_s": 34.5,
+  "score": 0.9995
+ },
+ {
+  "id": "Q04",
+  "status": "FOUND",
+  "video_id": "V1",
+  "time_s": 1.5,
+  "score": 0.9997
+ },
+ {
+  "id": "Q05",
+  "status": "FOUND",
+  "video_id": "V2",
+  "time_s": 56.0,
+  "score": 0.9974
+ },
+ {
+  "id": "Q06",
+  "status": "FOUND",
+  "video_id": "V1",
+  "time_s": 3.5,
+  "score": 0.9806
+ },
+ {
+  "id": "Q07",
+  "status": "NOT_FOUND"
+ },
+ {
+  "id": "Q08",
+  "status": "FOUND",
+  "video_id": "V3",
+  "time_s": 26.0,
+  "score": 0.9959
+ },
+ {
+  "id": "Q09",
+  "status": "FOUND",
+  "video_id": "V4",
+  "time_s": 44.0,
+  "score": 0.9997
+ },
+ {
+  "id": "Q10",
+  "status": "FOUND",
+  "video_id": "V3",
+  "time_s": 0.5,
+  "score": 0.9627
+ },
+ {
+  "id": "Q11",
+  "status": "FOUND",
+  "video_id": "V4",
+  "time_s": 30.5,
+  "score": 0.9809
+ },
+ {
+  "id": "Q12",
+  "status": "FOUND",
+  "video_id": "V3",
+  "time_s": 53.5,
+  "score": 0.8723
+ },
+ {
+  "id": "Q13",
+  "status": "FOUND",
+  "video_id": "V4",
+  "time_s": 9.5,
+  "score": 0.9219
+ },
+ {
+  "id": "Q14",
+  "status": "NOT_FOUND"
+ },
+ {
+  "id": "Q15",
+  "status": "FOUND",
+  "video_id": "V1",
+  "time_s": 15.0,
+  "score": 0.997
+ },
+ {
+  "id": "Q16",
+  "status": "NOT_FOUND"
+ },
+ {
+  "id": "Q17",
+  "status": "FOUND",
+  "video_id": "V1",
+  "time_s": 52.5,
+  "score": 0.9992
+ },
+ {
+  "id": "Q18",
+  "status": "NOT_FOUND"
+ },
+ {
+  "id": "Q19",
+  "status": "FOUND",
+  "video_id": "V4",
+  "time_s": 51.5,
+  "score": 0.9976
+ },
+ {
+  "id": "Q20",
+  "status": "NOT_FOUND"
+ },
+ {
+  "id": "Q21",
+  "status": "FOUND",
+  "video_id": "V2",
+  "time_s": 56.0,
+  "score": 0.9878
+ },
+ {
+  "id": "Q22",
+  "status": "FOUND",
+  "video_id": "V2",
+  "time_s": 16.5,
+  "score": 0.8775
+ },
+ {
+  "id": "Q23",
+  "status": "FOUND",
+  "video_id": "V4",
+  "time_s": 53.0,
+  "score": 0.7432
+ },
+ {
+  "id": "Q24",
+  "status": "NOT_FOUND"
+ }
+]
