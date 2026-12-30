@@ -16,13 +16,12 @@ from .query import Query, parse
 class Searcher:
     def __init__(self, index, device="auto", global_weight=0.5, encoder=None, temporal=True,
                  verifier=None, candidates=12, context=1, reject_below=0.0, strict_below=0.0,
-                 screen=None, screen_side=640, scan_side=None):
+                 scan_side=800):
         self.meta, self.emb = store.load(index)
         self.dir = Path(index) / "frames"
         self.verifier, self.candidates, self.context = verifier, candidates, context
-        # How many shortlisted frames get the full check after a quick look at small images; None or 0 checks them all.
-        self.screen, self.screen_side = screen, screen_side
-        # Longest image side for the second-pass scan; None keeps the stored size. The strict question always sees full size.
+        # Longest image side in the second-pass scan (0 = stored size): fewer image tokens, about 2.5x faster.
+        # The strict question always gets the stored size.
         self.scan_side = scan_side
         # Log-odds cuts for NOT_FOUND. 0 means "no" is as likely as "yes"; strict_below=None skips the strict question.
         self.reject_below, self.strict_below = reject_below, strict_below
@@ -96,28 +95,14 @@ class Searcher:
         idx = [min(max(j, 0), len(self.t) - 1) for j in range(i - self.context, i + self.context + 1)]
         return [j if self.vid[j] == self.vid[i] else i for j in idx]
 
-    def screened(self, caption, picked):
-        """The `screen` shortlisted frames worth a full check, judged by one small image each.
-
-        The first pass's best frame always stays: a detail lost by shrinking must not silently remove it.
-        """
-        if not self.screen or len(picked) <= self.screen:
-            return picked
-        rest = picked[1:]
-        odds = dict(zip(rest, self.verifier.score(
-            caption, [[self.dir / self.meta["frames"][i]["file"]] for i in rest], max_side=self.screen_side)))
-        return picked[:1] + sorted(rest, key=odds.get, reverse=True)[:self.screen - 1]
-
     def verify(self, caption, order):
         """{frame: log-odds} for the shortlist plus neighbours of its best three."""
-        size = {"max_side": self.scan_side} if self.scan_side else {}
-
         def run(frames):
             return dict(zip(frames, self.verifier.score(
                 caption, [[self.dir / self.meta["frames"][j]["file"] for j in self.clip(i)] for i in frames],
-                gap=1 / self.meta["fps"], **size)))
+                gap=1 / self.meta["fps"], max_side=self.scan_side)))
 
-        seen = run(self.screened(caption, self.shortlist(order, self.candidates)))
+        seen = run(self.shortlist(order, self.candidates))
         near = {j for i in sorted(seen, key=seen.get)[-3:] for j in (i - 1, i + 1)
                 if 0 <= j < len(self.t) and self.vid[j] == self.vid[i] and np.isfinite(order[j]) and j not in seen}
         seen.update(run(sorted(near)))

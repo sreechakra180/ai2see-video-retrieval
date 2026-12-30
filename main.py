@@ -24,10 +24,7 @@ def main():
     s.add_argument("--verify", choices=["auto", "on", "off"], default="auto",
                    help="second-pass check by a vision-language model (auto: only with a GPU)")
     s.add_argument("--candidates", type=int, default=12, help="frames checked per query")
-    s.add_argument("--screen", type=int, default=0, metavar="K",
-                   help="first look at one small image per candidate and fully check only the best K (0: check all)")
-    s.add_argument("--screen-side", type=int, default=640, metavar="PIXELS", help="longest image side for --screen")
-    s.add_argument("--scan-side", type=int, default=0, metavar="PIXELS",
+    s.add_argument("--scan-side", type=int, default=800, metavar="PIXELS",
                    help="longest image side in the second-pass scan (0: stored size, slower)")
     s.add_argument("--strict-below", default="0", metavar="LOGODDS|off",
                    help="NOT_FOUND when the strict check of the best three moments stays below this ('off' skips it)")
@@ -48,7 +45,7 @@ def main():
         from vidsearch.verifier import Verifier
         verifier = Verifier(device=pick_device(a.device))
     se = Searcher(a.index, a.device, verifier=verifier, candidates=a.candidates,
-                  screen=a.screen, screen_side=a.screen_side, scan_side=a.scan_side,
+                  scan_side=a.scan_side,
                   strict_below=None if a.strict_below == "off" else float(a.strict_below))
     load_s = time.perf_counter() - t
     if queries:

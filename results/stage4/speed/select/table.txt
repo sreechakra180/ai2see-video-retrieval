@@ -1,0 +1,24 @@
+{"queries": 40, "model_load_s": 11.87, "warm_ms_per_query": 19895.13}
+select/baseline.json
+  right moment: 16, wrong moment: 2, genuine match lost: 5, false match: 0, correctly rejected: 17
+  P08 genuine match lost; D01 genuine match lost; D02 genuine match lost; D03 wrong moment (V4 @ 58.5); D04 genuine match lost; D06 genuine match lost; D07 wrong moment (V2 @ 47.5)
+{"queries": 40, "model_load_s": 11.87, "warm_ms_per_query": 15991.27}
+select/screen.json
+  right moment: 16, wrong moment: 2, genuine match lost: 5, false match: 0, correctly rejected: 17
+  P08 genuine match lost; D01 genuine match lost; D02 genuine match lost; D03 wrong moment (V4 @ 58.5); D04 genuine match lost; D06 genuine match lost; D07 wrong moment (V2 @ 47.5)
+{"queries": 40, "model_load_s": 9.27, "warm_ms_per_query": 15268.48}
+select/s1088.json
+  right moment: 16, wrong moment: 2, genuine match lost: 5, false match: 0, correctly rejected: 17
+  P08 genuine match lost; D01 genuine match lost; D02 genuine match lost; D03 genuine match lost; D04 genuine match lost; D06 wrong moment (V1 @ 3.5); D07 wrong moment (V2 @ 48.0)
+{"queries": 40, "model_load_s": 9.15, "warm_ms_per_query": 10632.61}
+select/s960.json
+  right moment: 16, wrong moment: 2, genuine match lost: 5, false match: 0, correctly rejected: 17
+  P08 genuine match lost; D01 genuine match lost; D02 genuine match lost; D03 genuine match lost; D04 genuine match lost; D06 wrong moment (V1 @ 3.5); D07 wrong moment (V2 @ 47.5)
+{"queries": 40, "model_load_s": 8.6, "warm_ms_per_query": 7850.79}
+select/s800.json
+  right moment: 16, wrong moment: 2, genuine match lost: 5, false match: 0, correctly rejected: 17
+  P08 genuine match lost; D01 genuine match lost; D02 genuine match lost; D03 genuine match lost; D04 genuine match lost; D06 wrong moment (V1 @ 3.5); D07 wrong moment (V2 @ 48.0)
+{"queries": 40, "model_load_s": 9.32, "warm_ms_per_query": 5844.61}
+select/s640.json
+  right moment: 15, wrong moment: 2, genuine match lost: 6, false match: 0, correctly rejected: 17
+  P08 genuine match lost; D01 genuine match lost; D02 genuine match lost; D03 genuine match lost; D04 genuine match lost; D06 genuine match lost; D07 wrong moment (V2 @ 46.5); D09 wrong moment (V1 @ 0.5)

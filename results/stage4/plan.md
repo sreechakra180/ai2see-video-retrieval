@@ -34,3 +34,7 @@ warm-up, three timed passes, GPU synchronised, nothing cached between queries.
 
 Errors of 40: baseline 7, screening 7, 1088 px 7, 960 px 7, **800 px 7**, 640 px 8. 800 px is the fastest with no more errors than the
 baseline, so it goes to the guard set.
+
+## Guard result (held-out + H, 36 requests, run once)
+
+Baseline 8 errors, 800 px 8 errors. The limit was 9, so 800 px ships.
