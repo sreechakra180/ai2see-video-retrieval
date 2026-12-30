@@ -29,3 +29,8 @@ warm-up, three timed passes, GPU synchronised, nothing cached between queries.
 - **Guard:** the choice then runs once on held-out + H. That is 36 requests, not 48 as written above. It ships only with at most
   one more error than the baseline there. If it fails, the baseline ships and the result is reported.
 - Calibration and held-out only say whether the event exists, so moments are checked on D, H and the public queries only.
+
+## Chosen on calibration + D, before the guard run
+
+Errors of 40: baseline 7, screening 7, 1088 px 7, 960 px 7, **800 px 7**, 640 px 8. 800 px is the fastest with no more errors than the
+baseline, so it goes to the guard set.
