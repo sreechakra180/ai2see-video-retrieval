@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Order-window comparison (three parsers), then the screening sweep on both GPUs. usage: stage4_select.sh WORKDIR
+# Needs the two rejected parsers, so check out b4f0767 to repeat it.
 cd "$(dirname "$0")/.."; W="$1"; O="$W/s4sel"; mkdir -p "$O/sweep"
 Q="queries.json experiments/temporal.json"; T="python experiments/order_table.py $W/index"
 [ -d "$W/frozen" ] || git worktree add -q -f "$W/frozen" a82dc2ce6f4523e5f9dbc9181cbfd739f393380b

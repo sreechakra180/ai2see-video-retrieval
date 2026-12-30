@@ -37,33 +37,26 @@ class Searcher:
             return full
         return self.gw * full + (1 - self.gw) * sims[:, :, 1:].max(axis=2)
 
-    def _active(self, relation, edge, s, t):
-        """Times at which an anchor with scores `s` counts as visible within one video."""
-        s = np.median([np.r_[s[0], s[:-1]], s, np.r_[s[1:], s[-1]]], axis=0)  # ignore one-frame spikes
-        # Active = nearer to the peak than to the usual level. That level is the median, unless the clause is about
-        # arriving ("after ... start") or about still being there ("before ... end"): then the anchor may be visible
-        # most of the time and the median is already high. Either choice, when wrong, makes the window wider.
-        low = np.percentile(s, 50 if (relation == "after") == (edge == "end") else 10)
-        return t[s >= (low + s.max()) / 2], t[s.argmax()], s.max()
-
-    def _window(self, relation, edge, anchor_scores):
+    def _window(self, relation, anchor_scores):
         """Per-frame (allowed, anchor strength) for a before/after constraint.
 
-        `after` keeps the frames later than the edge of every anchor and `before`
-        those earlier. The edge is the first ("start") or last ("end") active frame.
+        An anchor is "active" in a video while its score is in the upper half of
+        that video's median-to-peak range. `after` keeps frames later than the
+        last active frame of every anchor, `before` those earlier than the first.
         """
         ok, strength = np.zeros(len(self.t), bool), np.zeros(len(self.t))
         for v in np.unique(self.vid):
             idx = np.flatnonzero(self.vid == v)
             t, edges, peaks = self.t[idx], [], []
             for s in anchor_scores[:, idx]:
-                active, best, peak = self._active(relation, edge, s, t)
-                at = active.min() if edge == "start" else active.max()
+                active = t[s >= (np.median(s) + s.max()) / 2]
+                peak = t[s.argmax()]
+                edge = active.max() if relation == "after" else active.min()
                 # an anchor active up to the clip boundary leaves no window: use its peak
-                if (relation == "after" and at >= t.max()) or (relation == "before" and at <= t.min()):
-                    at = best
-                edges.append(at)
-                peaks.append(peak)
+                if (relation == "after" and edge >= t.max()) or (relation == "before" and edge <= t.min()):
+                    edge = peak
+                edges.append(edge)
+                peaks.append(s.max())
             ok[idx] = t > max(edges) if relation == "after" else t < min(edges)
             strength[idx] = np.mean(peaks)
         return ok, strength
@@ -76,7 +69,7 @@ class Searcher:
         for p in parsed:
             s = scores[k]
             if p.relation:
-                ok, strength = self._window(p.relation, p.edge, scores[k + 1:k + 1 + len(p.anchors)])
+                ok, strength = self._window(p.relation, scores[k + 1:k + 1 + len(p.anchors)])
                 if ok.any():
                     # prefer the video that also contains the anchor event
                     out.append((s, np.where(ok, s + strength, -np.inf)))
