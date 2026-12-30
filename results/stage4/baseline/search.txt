@@ -1,0 +1,1 @@
+{"queries": 24, "model_load_s": 12.35, "warm_ms_per_query": 21487.83}

@@ -3,6 +3,7 @@
 # the same GPU with nothing else running. usage: stage4_final.sh WORKDIR
 cd "$(dirname "$0")/.."; W="$1"; O="$W/s4final"; mkdir -p "$O"; export CUDA_VISIBLE_DEVICES=0
 git rev-parse HEAD | tee "$O/commit.txt"
+[ -d "$W/frozen" ] || { git worktree prune; git worktree add -q -f "$W/frozen" a82dc2ce6f4523e5f9dbc9181cbfd739f393380b; }
 python -m pytest -q tests 2>&1 | tail -3 | tee "$O/tests.txt"
 python main.py search --index "$W/index" --queries queries.json --out "$O/answers.json" --sheet "$O/contact_sheet.jpg" 2> "$O/err.txt" | tee "$O/search.txt" | tail -5
 python experiments/evaluate.py "$O/answers.json"
