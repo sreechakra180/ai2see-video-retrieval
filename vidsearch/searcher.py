@@ -16,12 +16,14 @@ from .query import Query, parse
 class Searcher:
     def __init__(self, index, device="auto", global_weight=0.5, encoder=None, temporal=True,
                  verifier=None, candidates=12, context=1, reject_below=0.0, strict_below=0.0,
-                 screen=None, screen_side=640):
+                 screen=None, screen_side=640, scan_side=None):
         self.meta, self.emb = store.load(index)
         self.dir = Path(index) / "frames"
         self.verifier, self.candidates, self.context = verifier, candidates, context
         # How many shortlisted frames get the full check after a quick look at small images; None or 0 checks them all.
         self.screen, self.screen_side = screen, screen_side
+        # Longest image side for the second-pass scan; None keeps the stored size. The strict question always sees full size.
+        self.scan_side = scan_side
         # Log-odds cuts for NOT_FOUND. 0 means "no" is as likely as "yes"; strict_below=None skips the strict question.
         self.reject_below, self.strict_below = reject_below, strict_below
         self.gw, self.temporal = global_weight, temporal
@@ -108,10 +110,12 @@ class Searcher:
 
     def verify(self, caption, order):
         """{frame: log-odds} for the shortlist plus neighbours of its best three."""
+        size = {"max_side": self.scan_side} if self.scan_side else {}
+
         def run(frames):
             return dict(zip(frames, self.verifier.score(
                 caption, [[self.dir / self.meta["frames"][j]["file"] for j in self.clip(i)] for i in frames],
-                gap=1 / self.meta["fps"])))
+                gap=1 / self.meta["fps"], **size)))
 
         seen = run(self.screened(caption, self.shortlist(order, self.candidates)))
         near = {j for i in sorted(seen, key=seen.get)[-3:] for j in (i - 1, i + 1)

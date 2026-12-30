@@ -17,3 +17,15 @@ It ships only if, over held-out + H (48 requests), it gives at most one more err
 
 **3. Latency.** `experiments/bench.py` for both systems: same T4, same index, same 24 queries and frame resolution, one
 warm-up, three timed passes, GPU synchronised, nothing cached between queries.
+
+## Addendum, after the sweep and before any end-to-end run
+
+- **Windows:** the submitted version reached 6 of 9 labelled moments on D, both new parsers 4 of 9. The submitted one stays.
+- **Screening:** the setting chosen on calibration (640 px, K = 8) would save about 2.5 s of 20.0 s and drops the full check's best
+  frame in 2 of 14 requests. That is little gain for the risk, so a second candidate is added: keep all 12 frames but run
+  the scan on smaller images (`--scan-side`), because the profile shows that image tokens dominate. The strict question keeps full size.
+- **Choice:** baseline, screening and scan sides 1088, 960, 800 and 640 run end to end on calibration + D (40 requests).
+  The fastest one with no more errors than the baseline is chosen. An error is a wrong moment, a lost match or a false match.
+- **Guard:** the choice then runs once on held-out + H. That is 36 requests, not 48 as written above. It ships only with at most
+  one more error than the baseline there. If it fails, the baseline ships and the result is reported.
+- Calibration and held-out only say whether the event exists, so moments are checked on D, H and the public queries only.

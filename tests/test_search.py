@@ -122,6 +122,20 @@ def test_screen_off_makes_the_same_calls_as_before(tmp_path):
     assert calls[0] == calls[1] == calls[2]
 
 
+def test_scan_side_shrinks_the_scan_but_not_the_strict_question(tmp_path):
+    class Logging(FakeVerifier):
+        def score(self, text, clips, gap=0.5, strict=False, max_side=None):
+            seen.add((strict, max_side))
+            return super().score(text, clips, gap, strict)
+
+    idx, seen, answers = make_index(tmp_path), set(), {}
+    for side, want in ((None, {(False, None), (True, None)}), (300, {(False, 300), (True, None)})):
+        seen.clear()
+        answers[side] = Searcher(idx, encoder=FakeEncoder(), verifier=Logging(), scan_side=side).search(Q)
+        assert seen == want
+    assert answers[300] == answers[None]
+
+
 def test_screening_keeps_the_first_pass_best_and_skips_short_lists(tmp_path):
     v = ScreeningVerifier()
     se = Searcher(make_index(tmp_path), encoder=FakeEncoder(), verifier=v, screen=3)
@@ -173,9 +187,9 @@ def test_screen_table_reads_dumps_and_keeps_the_sets_apart(tmp_path):
          "screen": {"448": [0, 1, 3, 2], "640": [0, 3, 1, 2]}, "clips": 10,
          "seconds": {"screen": {"448": 1.0, "640": 2.0}, "verify": 10.0, "decide": 1.0}}
     (tmp_path / "a.json").write_text(json.dumps({"P01": d, "N01": d}))
-    (tmp_path / "b.json").write_text(json.dumps({"P51": d, "Q02": d, "Q24": d}))
+    (tmp_path / "b.json").write_text(json.dumps({"P51": d, "Q02": d, "Q99": d}))
     cmd = [sys.executable, str(ROOT / "experiments/screen_table.py"), str(tmp_path / "a.json"), str(tmp_path / "b.json")]
     out = " ".join(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.split())
     assert "448 3 0/1 (1) 0/1 (1) - - 11.0" in out  # 11 s, minus one full clip, plus 1 s of screening
     assert "640 3 1/1 (1) 0/1 (1) - - 12.0" in out  # brackets: without always keeping the first frame
-    assert "calibration" in out and "held-out" in out and "assessment" in out and "Q24" in out
+    assert "calibration" in out and "held-out" in out and "assessment" in out and "Q99 skipped" in out
