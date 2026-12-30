@@ -1,0 +1,2 @@
+{"model": "google/siglip2-so400m-patch14-384", "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f", "device": "cuda", "fps": 2.0, "grid": [2, 3], "videos": [{"video_id": "V1", "frames": 120}, {"video_id": "V2", "frames": 120}, {"video_id": "V3", "frames": 120}, {"video_id": "V4", "frames": 120}], "stats": {"frames_processed": 480, "crops_per_frame": 7, "model_load_s": 4.61, "indexing_s": 213.49, "index_size_mb": 94.72}}
+92	/kaggle/temp/index

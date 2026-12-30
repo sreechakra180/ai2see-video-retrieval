@@ -33,6 +33,8 @@ encoder is chosen automatically (`--model` and `--device` override both).
    before and after it and answers "does this show ...?" with yes or no. The log-odds of
    yes picks the answer; neighbours of the best three are checked too. The output `score`
    is that probability. It is the model's own confidence and is not calibrated.
+7. **Decision.** The best three moments get a stricter question on a single frame. The first that passes is
+   returned; if none does, the answer is `NOT_FOUND` (see Stage 3).
 
 Without a GPU the second pass is off and the first-pass score is returned
 (`--verify on|off` overrides this).
@@ -173,6 +175,9 @@ frame. It asserts that the first pass alone gets it wrong and the second pass la
 
 ## Stage 3: knowing when nothing matches
 
+*Finished after the 24-hour window and not submitted on the portal. The laptop driving the work lost power on
+29 Dec. Stage 4 was not attempted, because its brief was never unlocked.*
+
 The Stage 2 system always answers, so all four absent requests (Q14, Q16, Q18, Q20) came back as FOUND.
 Its answers were saved first in `results/stage3/baseline/`.
 
@@ -211,7 +216,7 @@ B had the fewest held-out errors, so B ships although A and C look better on the
 Differences of one or two requests are small; all three sets use the same four clips.
 `--strict-below -0.4` gives rule C and `--strict-below off` gives rule A.
 
-**Effect on the 20 queries**, from the saved scores of the run above:
+**Effect on the 20 queries:**
 
 | | Baseline | Rule B |
 |---|---|---|
@@ -220,8 +225,9 @@ Differences of one or two requests are small; all three sets use the same four c
 | Right moment (of 16) | 15 | 14 |
 | Wrong moment | 1 (Q12) | 1 (Q12) |
 
-**Not yet run:** the final command-line run with rule B. The Kaggle session was lost before it finished, so the
-right-hand column is computed from saved scores, not read from an `answers.json`.
+Only six answers changed: the five rejections, and Q07, which moved from 2.0 to 11.5 s and still shows the hydrant.
+Measured with `main.py search` on one T4 ([answers](results/stage3/answers.json),
+[contact sheet](results/stage3/contact_sheet.jpg)): 22.2 s per query against 20.3 s for the baseline; indexing 213.5 s, 94.7 MB.
 
 **Known failures.** Q04: the bench is pink and small in the frame, and "pink or red" may read as a mismatch (not tested).
 P52, a white SUV beside an orange boom lift, is lost in the same way. N59, "two people in white clothes", is
