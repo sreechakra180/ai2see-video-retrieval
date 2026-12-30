@@ -2,6 +2,9 @@
 # End-to-end errors and speed of each candidate. usage: stage4_side.sh WORKDIR SET NAME=OPTIONS ...
 #   SET is "select" (calibration + D) or "guard" (held-out + H); the baseline always runs too.
 cd "$(dirname "$0")/.."; W="$1"; O="$W/s4side/$2"; mkdir -p "$O"; SET="$2"; shift 2
+if [ "$SET" = select ] && [ $# = 0 ]; then
+  set -- "screen=--screen 8 --screen-side 640" s1088="--scan-side 1088" s960="--scan-side 960" s800="--scan-side 800" s640="--scan-side 640"
+fi
 python - "$SET" "$O/q.json" <<'P'
 import json, sys
 name, letter = {"select": ("calibration", "D"), "guard": ("heldout", "H")}[sys.argv[1]]
