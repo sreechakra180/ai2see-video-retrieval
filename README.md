@@ -175,8 +175,8 @@ frame. It asserts that the first pass alone gets it wrong and the second pass la
 
 ## Stage 3: knowing when nothing matches
 
-*Finished after the 24-hour window and not submitted on the portal. The laptop driving the work lost power on
-29 Dec. Stage 4 was not attempted, because its brief was never unlocked.*
+*Finished on 30 Dec 2026, after the first 24-hour window had closed (the laptop driving the work lost power on
+29 Dec). It is submitted in the new 24-hour window that AI2SEE granted.*
 
 The Stage 2 system always answers, so all four absent requests (Q14, Q16, Q18, Q20) came back as FOUND.
 Its answers were saved first in `results/stage3/baseline/`.
