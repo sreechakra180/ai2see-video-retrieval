@@ -1,9 +1,11 @@
-"""Score answers.json files against labels.json. usage: python experiments/evaluate.py ANSWERS.json [ANSWERS.json ...]"""
+"""Score answers.json files against labels.json and temporal.json. usage: python experiments/evaluate.py ANSWERS.json [ANSWERS.json ...]"""
 import json
 import sys
 from pathlib import Path
 
-labels = json.loads((Path(__file__).parent / "labels.json").read_text(encoding="utf-8"))
+here = Path(__file__).parent
+labels = json.loads((here / "labels.json").read_text(encoding="utf-8"))
+labels |= {q["id"]: q["spans"] for q in json.loads((here / "temporal.json").read_text(encoding="utf-8"))}
 for path in sys.argv[1:]:
     n = {"right moment": 0, "wrong moment": 0, "genuine match lost": 0, "false match": 0, "correctly rejected": 0}
     detail = []
