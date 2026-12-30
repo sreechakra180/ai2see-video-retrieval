@@ -59,7 +59,19 @@ system fails 13 of the 24 self-written order requests (the baseline 12), althoug
 
 ## Two failures
 
-@@FAILURES@@
+Scores are log-odds of "yes", from `experiments/explain.py` (`results/stage4/explain.txt`).
+
+**1. Q07, small red hydrant: lost by the speed-up.** The hydrant stands at the edge of V2 for almost the whole minute, and the baseline
+found it at V2 @ 11.5 s. At full size the scan gives that frame +1.67; at 800 px the same frame gets -5.66 and the best of all 18 scanned frames -4.19,
+so the strict question is never asked. The right frames were still proposed; the model no longer sees the object. Q24 fails the same way:
+the small walker at V3 @ 55.5 s falls from +2.36 to -0.05, pedestrians in the parking lot (V2) take the top places, and the
+strict question rightly rejects them. *Next step, not tested:* scan the tile that matched best in the first pass, not the whole frame.
+
+**2. Q22, bus in front of the orange lift: wrong moment in both versions.** The answer is V2 @ 16.5 s. The bus reaches the lift at 17.75 s and
+stays there until 22.0 s, so the answer is 1.25 s early. The before-the-cyclist part worked. The scan ranks 16.5 s first (+1.97) and the right 18.0 s fourth
+(+0.94): bus and lift are both in view, and "in front of" is judged loosely. The strict question passes 16.5 s by only +0.02 and the search
+returns the first pass. The third moment, 21.5 s, is right and scores +0.13, but taking the best strict score is no fix: in the baseline it
+would choose 15.5 s, also wrong. The margins are too small to separate these frames.
 
 ## AI log
 
