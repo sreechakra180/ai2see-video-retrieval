@@ -214,6 +214,7 @@ way to choose were committed first (`results/stage3/heldout_plan.md`, commit 062
 
 B had the fewest held-out errors, so B ships although A and C look better on the 20 assessment queries.
 Differences of one or two requests are small; all three sets use the same four clips.
+Repeating all scoring on a fresh machine gave the same decisions (`results/stage3/rules.txt`, from the `top3_*.json` scores).
 `--strict-below -0.4` gives rule C and `--strict-below off` gives rule A.
 
 **Effect on the 20 queries:**

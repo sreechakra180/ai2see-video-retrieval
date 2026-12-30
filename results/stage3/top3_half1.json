@@ -1,0 +1,262 @@
+{
+"Q02": {
+"text": "Show a large white bus passing through the foreground of a parking lot.",
+"moments": [
+[
+"V2",
+16.0,
+8.062,
+3.0,
+3.5
+],
+[
+"V2",
+15.0,
+7.812,
+2.75,
+3.3
+],
+[
+"V2",
+17.0,
+7.531,
+2.78,
+2.92
+]
+]
+},
+"Q04": {
+"text": "Find a person seated on a pink or red bench near a window.",
+"moments": [
+[
+"V1",
+54.5,
+7.969,
+-0.25,
+0.81
+],
+[
+"V1",
+19.5,
+7.938,
+-0.22,
+0.67
+],
+[
+"V1",
+30.5,
+7.719,
+-0.91,
+0.56
+]
+]
+},
+"Q06": {
+"text": "Find a camouflage-pattern backpack resting on a black bench.",
+"moments": [
+[
+"V1",
+55.5,
+5.188,
+0.06,
+1.33
+],
+[
+"V1",
+56.5,
+4.969,
+0.13,
+1.27
+],
+[
+"V1",
+44.0,
+4.875,
+0.09,
+1.33
+]
+]
+},
+"Q08": {
+"text": "Find the silver drink dispensers on a table near the gym bleachers.",
+"moments": [
+[
+"V3",
+15.5,
+6.75,
+1.03,
+2.25
+],
+[
+"V3",
+20.5,
+6.656,
+1.22,
+2.16
+],
+[
+"V3",
+24.0,
+6.625,
+1.22,
+2.08
+]
+]
+},
+"Q10": {
+"text": "Show a person in a red top standing on the wooden gym floor to the left of the entire block of chairs.",
+"moments": [
+[
+"V3",
+8.0,
+5.188,
+3.19,
+2.3
+],
+[
+"V3",
+7.0,
+5.094,
+2.78,
+2.3
+],
+[
+"V3",
+9.0,
+4.75,
+3.19,
+2.5
+]
+]
+},
+"Q12": {
+"text": "Find someone in light blue reaching toward the drinks on the table next to the gym bleachers.",
+"moments": [
+[
+"V3",
+53.5,
+1.828,
+0.62,
+1.81
+],
+[
+"V3",
+55.5,
+1.484,
+-0.8,
+1.11
+],
+[
+"V3",
+52.5,
+1.141,
+0.78,
+1.33
+]
+]
+},
+"Q14": {
+"text": "Show a cyclist riding across the wooden floor of the gym.",
+"moments": [
+[
+"V3",
+50.0,
+-8.125,
+-5.5,
+-4.66
+],
+[
+"V3",
+49.0,
+-10.812,
+-9.03,
+-6.88
+],
+[
+"V3",
+40.0,
+-10.938,
+-8.47,
+-5.03
+]
+]
+},
+"Q16": {
+"text": "Find a bright yellow school bus driving past the parked cars.",
+"moments": [
+[
+"V2",
+58.5,
+-6.562,
+-10.06,
+-5.28
+],
+[
+"V2",
+56.5,
+-6.812,
+-10.16,
+-5.41
+],
+[
+"V2",
+53.5,
+-7.062,
+-9.81,
+-5.16
+]
+]
+},
+"Q18": {
+"text": "Find a person in the locker-lined hallway wearing a bright yellow motorcycle helmet.",
+"moments": [
+[
+"V4",
+6.0,
+-5.188,
+-9.28,
+-3.25
+],
+[
+"V4",
+56.0,
+-6.562,
+-8.28,
+-3.36
+],
+[
+"V4",
+49.5,
+-6.719,
+-8.56,
+-3.92
+]
+]
+},
+"Q20": {
+"text": "Find a red bicycle parked beside the pink bench in the waiting room.",
+"moments": [
+[
+"V1",
+54.0,
+-5.781,
+-10.66,
+-3.3
+],
+[
+"V1",
+45.5,
+-7.625,
+-10.97,
+-4.61
+],
+[
+"V1",
+47.0,
+-7.906,
+-11.09,
+-4.48
+]
+]
+}
+}
