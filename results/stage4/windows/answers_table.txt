@@ -1,0 +1,27 @@
+submitted-Q.json
+  right moment: 17, wrong moment: 2, genuine match lost: 1, false match: 0, correctly rejected: 4
+  Q04 genuine match lost; Q12 wrong moment (V3 @ 53.5); Q22 wrong moment (V2 @ 16.5)
+submitted-D.json
+  right moment: 3, wrong moment: 2, genuine match lost: 4, false match: 0, correctly rejected: 3
+  D01 genuine match lost; D02 genuine match lost; D03 wrong moment (V4 @ 58.5); D04 genuine match lost; D06 genuine match lost; D07 wrong moment (V2 @ 47.5)
+submitted-H.json
+  right moment: 4, wrong moment: 1, genuine match lost: 4, false match: 1, correctly rejected: 2
+  H02 genuine match lost; H03 wrong moment (V4 @ 51.5); H04 genuine match lost; H07 genuine match lost; H09 genuine match lost; H11 false match (V4 @ 14.5)
+simple-Q.json
+  right moment: 17, wrong moment: 2, genuine match lost: 1, false match: 0, correctly rejected: 4
+  Q04 genuine match lost; Q12 wrong moment (V3 @ 53.5); Q22 wrong moment (V2 @ 16.5)
+simple-D.json
+  right moment: 3, wrong moment: 2, genuine match lost: 4, false match: 1, correctly rejected: 2
+  D01 genuine match lost; D02 genuine match lost; D04 genuine match lost; D06 genuine match lost; D07 wrong moment (V2 @ 55.5); D09 wrong moment (V3 @ 6.0); D11 false match (V4 @ 27.5)
+simple-H.json
+  right moment: 4, wrong moment: 1, genuine match lost: 4, false match: 2, correctly rejected: 1
+  H02 genuine match lost; H03 wrong moment (V4 @ 51.5); H04 genuine match lost; H07 genuine match lost; H09 genuine match lost; H11 false match (V4 @ 14.5); H12 false match (V3 @ 2.5)
+full-Q.json
+  right moment: 17, wrong moment: 2, genuine match lost: 1, false match: 0, correctly rejected: 4
+  Q04 genuine match lost; Q12 wrong moment (V3 @ 53.5); Q22 wrong moment (V2 @ 16.5)
+full-D.json
+  right moment: 3, wrong moment: 2, genuine match lost: 4, false match: 0, correctly rejected: 3
+  D01 genuine match lost; D02 genuine match lost; D04 genuine match lost; D06 genuine match lost; D07 wrong moment (V2 @ 55.5); D09 wrong moment (V3 @ 6.0)
+full-H.json
+  right moment: 5, wrong moment: 1, genuine match lost: 3, false match: 2, correctly rejected: 1
+  H02 genuine match lost; H03 wrong moment (V4 @ 51.5); H04 genuine match lost; H09 genuine match lost; H11 false match (V4 @ 14.5); H12 false match (V3 @ 2.5)
